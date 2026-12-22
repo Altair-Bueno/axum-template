@@ -1,37 +1,102 @@
 name: Check changes
+
 on:
+  workflow_dispatch:
+  pull_request:
   push:
     branches:
-      - "**"
-      - "*"
-  pull_request:
-    branches:
-      - "master"
-      - "main"
+      - master
+      - main
+
+permissions:
+  contents: read
+
 env:
   CARGO_TERM_COLOR: always
+  MISE_TASK_RUN_AUTO_INSTALL: "false"
+
 jobs:
-  make_ci:
+  typos:
+    name: typos
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          install_args: typos
+      - run: mise run typos
+
+  oxfmt:
+    name: oxfmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          install_args: aqua:oxc-project/oxc/oxfmt
+      - run: mise run check-oxfmt
+
+  rustfmt:
+    name: rustfmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          install_args: rust mr-boxington
+      - run: mise run check-rustfmt
+
+  lint:
+    name: clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          install_args: rust mr-boxington
+      - run: mise run lint
+
+  deny:
+    name: cargo-deny
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5.6.2
+        with:
+          install_args: rust mr-boxington cargo-deny
+      - run: mise run deny
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    env:
+      CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
     strategy:
+      fail-fast: false
       matrix:
         toolchain:
           - stable
-          - "1.83"
-          # - beta
-          # - nightly
+          - "1.88"
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/cache@v3
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          path: |
-            ~/.cargo/bin/
-            ~/.cargo/registry/index/
-            ~/.cargo/registry/cache/
-            ~/.cargo/git/db/
-          #  target/
-          key: ${{ runner.os }}-cargo-${{ matrix.toolchain }} # ${{ hashFiles('**/Cargo.lock') }}
-      - run:
-          rustup update ${{ matrix.toolchain }} && rustup default ${{
-          matrix.toolchain }} && rustup component add clippy rustfmt
-      - run: make ci
+          toolchain: ${{ matrix.toolchain }}
+      - run: cargo test --all-features --all-targets
+      - run: cargo test --all-features --doc
+
+  ci-check:
+    name: Check all statuses are green
+    if: always()
+    needs:
+      - typos
+      - oxfmt
+      - rustfmt
+      - lint
+      - deny
+      - test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: re-actors/alls-green@v1.3.0
+        with:
+          jobs: ${{ toJSON(needs) }}
