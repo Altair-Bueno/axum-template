@@ -1,0 +1,67 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+min_version = "2026.12"
+
+[tools]
+"aqua:oxc-project/oxc/oxfmt" = "0.83"
+cargo-nextest = "0.9"
+mr-boxington = "2.5"
+cargo-deny = "0.22"
+typos = "1.53"
+
+[tools.rust]
+version = '{% set cargo = read_toml(path="Cargo.toml") %}{{ cargo.package["rust-version"] }}'
+components = "clippy,rustfmt,rust-analyzer"
+mr_boxington = true
+
+[env]
+CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS = "fallback"
+
+[settings]
+experimental = true
+
+[hooks]
+postinstall = [
+  "mise generate git-pre-commit --write --hook pre-commit --task pre-commit",
+  "mise generate git-pre-commit --write --hook pre-push --task pre-push",
+]
+
+[tasks.test]
+description = "Run the tests with nextest, then the doctests, with every feature"
+run = '''
+status=0
+cargo nextest run --all-features --all-targets --no-tests=pass || status=1
+cargo test --all-features --doc || status=1
+exit $status
+'''
+
+[tasks.lint]
+description = "Lint every target with clippy, with every feature"
+run = "cargo clippy --all-targets --all-features"
+
+[tasks.deny]
+description = "Check dependencies for advisories, banned crates and copyleft licences"
+run = "cargo deny check"
+
+[tasks.typos]
+description = "Check spelling with typos"
+run = "typos"
+
+[tasks.fmt]
+description = "Format Rust with rustfmt, and everything else with oxfmt"
+run = ["cargo fmt --all", "oxfmt"]
+
+[tasks.check-rustfmt]
+description = "Check formatting of Rust with rustfmt"
+run = "cargo fmt --all --check"
+
+[tasks.check-oxfmt]
+description = "Check formatting of everything but Rust with oxfmt"
+run = "oxfmt --check"
+
+[tasks.pre-commit]
+description = "Check what a commit must pass: formatting and spelling"
+depends = ["check-rustfmt", "check-oxfmt", "typos"]
+
+[tasks.pre-push]
+description = "Check what a push must pass: clippy and dependencies"
+depends = ["lint", "deny"]
