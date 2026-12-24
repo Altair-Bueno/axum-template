@@ -20,7 +20,7 @@ use serde::Serialize;
 use tera::Tera;
 use tokio::net::TcpListener;
 
-// Because Tera::new loads an entire folder, we need to remove the `/` prefix
+// Because Tera::load_from_glob loads an entire folder, we need to remove the `/` prefix
 // and add a `.html` suffix. We can implement our own custom key extractor that
 // transform the key
 pub struct CustomKey(pub String);
@@ -74,9 +74,12 @@ struct AppState {
 
 #[tokio::main]
 async fn main() {
-    // Tera allows loading an entire folder using glob patterns. This will load
-    // our file examples/templates/tera/{name}.html with the key {name}.html
-    let tera = Tera::new("examples/templates/tera/**/*.html").expect("Template folder not found");
+    // With its `glob_fs` feature, Tera allows loading an entire folder using glob
+    // patterns. This will load our file examples/templates/tera/{name}.html
+    // with the key {name}.html
+    let mut tera = Tera::default();
+    tera.load_from_glob("examples/templates/tera/**/*.html")
+        .expect("Template folder not found");
     let app = Router::new()
         .route("/{name}", get(get_name))
         .with_state(AppState {
