@@ -21,7 +21,7 @@ serde = "1"
 thiserror = "2"
 
 # Supported template engines
-tera = { version = "1.19.0", optional = true, default-features = false }
+tera = { version = "2.0.0", optional = true, default-features = false }
 handlebars = { version = "6.0.0", optional = true, default-features = false }
 minijinja = { version = "3.0.0", optional = true, default-features = false, features = [
   "serde",
@@ -43,6 +43,7 @@ speculoos = "0.13.0"
 anyhow = "1.0.61"
 hyper = "1.0.1"
 rand = "0.10.0"
+tera = { version = "2.0.0", default-features = false, features = ["glob_fs"] }
 
 [[example]]
 name = "tera"

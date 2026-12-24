@@ -23,6 +23,17 @@ fn engine_teras_assert_impl() {
     AssertImpl(Engine::new(tera::Tera::default()), Default::default());
 }
 
+#[cfg(feature = "tera")]
+#[rstest]
+fn engine_tera_renders_serializable_data() -> anyhow::Result<()> {
+    let mut engine = tera::Tera::default();
+    engine.add_raw_template("hello", "Hello {{ name }}!")?;
+    let rendered = Engine::new(engine).render("hello", Person { name: "Ferris" })?;
+
+    assert_eq!(rendered, "Hello Ferris!");
+    Ok(())
+}
+
 #[cfg(feature = "handlebars")]
 #[rstest]
 fn engine_handlebars_assert_impl() {
