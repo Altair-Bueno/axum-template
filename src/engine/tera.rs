@@ -10,7 +10,7 @@ impl TemplateEngine for Engine<Tera> {
     type Error = TeraError;
 
     fn render<D: serde::Serialize>(&self, key: &str, data: D) -> Result<String, Self::Error> {
-        let data = Context::from_serialize(data)?;
+        let data = Context::from_serialize(&data)?;
         let rendered = self.engine.render(key, &data)?;
 
         Ok(rendered)
