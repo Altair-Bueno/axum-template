@@ -43,9 +43,9 @@ mod tera;
 #[cfg(feature = "tera")]
 pub use self::tera::*;
 
-#[cfg(any(feature = "minijinja", feature = "minijinja-autoreload"))]
+#[cfg(feature = "minijinja")]
 mod minijinja;
-#[cfg(any(feature = "minijinja", feature = "minijinja-autoreload"))]
+#[cfg(feature = "minijinja")]
 pub use self::minijinja::*;
 
 /// A wrapper type that implements [`TemplateEngine`] for multiple
