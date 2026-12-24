@@ -12,6 +12,11 @@ struct AssertImpl<E, S>(pub E, PhantomData<S>)
 where
     E: Send + Sync + TemplateEngine + FromRef<S>;
 
+#[derive(serde::Serialize)]
+struct Person {
+    name: &'static str,
+}
+
 #[cfg(feature = "tera")]
 #[rstest]
 fn engine_teras_assert_impl() {
@@ -38,10 +43,13 @@ fn engine_minijinja_assert_impl() {
     );
 }
 
-#[cfg(feature = "minijinja-autoreload")]
+#[cfg(feature = "minijinja")]
 #[rstest]
-fn engine_minijinja_autoreload_assert_impl() {
-    let phantom: PhantomData<()> = Default::default();
-    let jinja = minijinja_autoreload::AutoReloader::new(move |_| Ok(minijinja::Environment::new()));
-    AssertImpl(Engine::new(jinja), Default::default());
+fn engine_minijinja_renders_serializable_data() -> anyhow::Result<()> {
+    let mut engine = minijinja::Environment::new();
+    engine.add_template("hello", "Hello {{ name }}!")?;
+    let rendered = Engine::new(engine).render("hello", Person { name: "Ferris" })?;
+
+    assert_eq!(rendered, "Hello Ferris!");
+    Ok(())
 }

@@ -20,7 +20,6 @@ If you plan using an unsupported engine, check the [`TemplateEngine`] docs
 
 - `handlebars`: Enables [handlebars] support
 - `minijinja`: Enables [minijinja] support
-- `minijinja-autoreload`: Enables [minijinja-autoreload] support
 - `tera`: Enables [tera] support
 
 # Useful links
@@ -50,5 +49,4 @@ Licensed under the MIT license. See [LICENSE] for more information
 [axum]: https://github.com/tokio-rs/axum
 [handlebars]: https://crates.io/crates/handlebars
 [minijinja]: https://crates.io/crates/minijinja
-[minijinja-autoreload]: https://crates.io/crates/minijinja-autoreload
 [tera]: https://crates.io/crates/tera
