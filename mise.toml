@@ -4,7 +4,7 @@ min_version = "2026.12"
 [tools]
 "aqua:oxc-project/oxc/oxfmt" = "0.83"
 cargo-nextest = "0.9"
-mr-boxington = "2.5"
+mr-boxington = "v2.6.0"
 cargo-deny = "0.22"
 typos = "1.53"
 
