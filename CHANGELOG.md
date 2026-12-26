@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.1](https://github.com/Altair-Bueno/axum-template/compare/v4.0.0...v4.0.1) - 2026-12-26
+
+### Other
+
+- *(deps)* update dependency mr-boxington to v2.6.0 ([#75](https://github.com/Altair-Bueno/axum-template/pull/75))
+
 ## [4.0.0](https://github.com/Altair-Bueno/axum-template/compare/v3.0.0...v4.0.0) - 2026-12-24
 
 ### Other
