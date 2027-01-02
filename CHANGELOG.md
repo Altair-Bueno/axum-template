@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.1](https://github.com/Altair-Bueno/axum-template/compare/v4.0.0...v4.0.1) - 2027-01-02
+
+### Other
+
+- *(deps)* update jdx/mise-action action to v5.9.1 ([#85](https://github.com/Altair-Bueno/axum-template/pull/85))
+- *(deps)* update dependency typos to v1.54.1 ([#84](https://github.com/Altair-Bueno/axum-template/pull/84))
+- *(deps)* update dependency mr-boxington to v2.7.2 ([#83](https://github.com/Altair-Bueno/axum-template/pull/83))
+- *(deps)* update dependency typos to v1.54.0 ([#82](https://github.com/Altair-Bueno/axum-template/pull/82))
+- *(deps)* update jdx/mise-action action to v5.9.0 ([#81](https://github.com/Altair-Bueno/axum-template/pull/81))
+- *(deps)* update dependency mr-boxington to v2.7.1 ([#80](https://github.com/Altair-Bueno/axum-template/pull/80))
+- *(deps)* update jdx/mise-action action to v5.8.0 ([#79](https://github.com/Altair-Bueno/axum-template/pull/79))
+- *(deps)* update dependency mr-boxington to v2.6.1 ([#78](https://github.com/Altair-Bueno/axum-template/pull/78))
+- *(deps)* update github actions ([#77](https://github.com/Altair-Bueno/axum-template/pull/77))
+- *(deps)* update dependency mr-boxington to v2.6.0 ([#75](https://github.com/Altair-Bueno/axum-template/pull/75))
+
 ## [4.0.0](https://github.com/Altair-Bueno/axum-template/compare/v3.0.0...v4.0.0) - 2026-12-24
 
 ### Other
